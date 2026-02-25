@@ -1,83 +1,131 @@
-Statistical Plot Interpretation
+Customer Segmentation and Financial Data Analysis
 
-Statistical and Visual Analysis of Student Academic Performance Using R
+Financial Data Visualization Using R
 
 Program Overview
-This Program performs statistical analysis and visualization on the Student Performance (Mathematics) dataset from the UCI Machine Learning Repository.
 
-The objective is to analyze how academic, behavioral, and demographic factors influence students’ final grade (G3) using statistical methods and graphical interpretation.
+This project performs financial data analysis and customer segmentation using the BankChurners dataset.
+
+The objective is to analyze customer spending behavior, credit utilization patterns, and churn-related indicators using statistical visualization techniques and clustering methods in R.
+
+The analysis focuses on:
+
+Financial distribution analysis
+
+Customer segmentation using K-means clustering
+
+Correlation analysis using heatmaps
+
+Business insight generation
 
 Dataset Information
 
-Dataset Name: Student Performance Dataset (Mathematics)
-Source: UCI Machine Learning Repository
-File Used: student-mat.csv
+Dataset Name: BankChurners.csv
 
-The dataset contains academic attributes such as:
+The dataset contains 10,000 customer records with demographic, financial, and behavioral attributes used for churn prediction and financial risk analysis.
 
-G1 (First Period Grade)
+Key Columns Used in Analysis:
 
-G2 (Second Period Grade)
+CLIENTNUM
 
-G3 (Final Grade)
+Attrition_Flag
 
-Study Time
+Customer_Age
 
-Absences
+Gender
 
-Failures
+Dependent_count
+
+Education_Level
+
+Marital_Status
+
+Income_Category
+
+Card_Category
+
+Months_on_book
+
+Total_Relationship_Count
+
+Months_Inactive_12_mon
+
+Contacts_Count_12_mon
+
+Credit_Limit
+
+Total_Revolving_Bal
+
+Avg_Open_To_Buy
+
+Total_Amt_Chng_Q4_Q1
+
+Total_Trans_Amt
+
+Total_Trans_Ct
+
+Total_Ct_Chng_Q4_Q1
+
+Avg_Utilization_Ratio
+
+Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_1
+
+Naive_Bayes_Classifier_Attrition_Flag_Card_Category_Contacts_Count_12_mon_Dependent_count_Education_Level_Months_Inactive_12_mon_2
 
 Tasks Performed
 
-Multivariate Visualization
+Part A – Boxplot for Financial Distribution Analysis
 
-Selected numerical variables including G1, G2, G3, studytime, absences, failures
+Loaded the dataset into R.
 
-Created scatter plot matrix (pairs plot)
+Created boxplots for:
 
-Observed relationships between predictors and final grade
+Credit_Limit
 
-Correlation Analysis
+Total_Trans_Amt
 
-Computed correlation matrix
+Avg_Utilization_Ratio
 
-Visualized using heatmap
+Identified distribution spread and outliers.
 
-Identified strongest positive and negative correlations with G3
+Part B – K-means Clustering for Customer Segmentation
 
-Regression Analysis
+Selected numerical features:
 
-Built multiple linear regression model:
-G3 ~ G1 + G2 + studytime + absences + failures
+Credit_Limit
 
-Interpreted regression coefficients
+Total_Trans_Amt
 
-Evaluated R-squared value
+Avg_Utilization_Ratio
 
-Plotted:
+Normalized data using scale().
 
-Actual vs Predicted values
+Applied K-means clustering with k = 3.
 
-Residual plot
+Visualized clusters using fviz_cluster().
 
-ANOVA Analysis
+Part C – Correlation Heatmap Analysis
 
-Performed one-way ANOVA using studytime as grouping variable
+Computed correlation matrix for financial variables.
 
-Created boxplot to visualize differences
+Created correlation heatmap.
 
-Interpreted statistical significance
-
-Tools and Libraries Used:
+Tools and Libraries Used
 
 R Programming
 
 ggplot2
 
+dplyr
+
+readr
+
 corrplot
 
-dplyr
+factoextra (for clustering visualization)
 
 Conclusion
 
-The analysis demonstrates that previous academic performance (G1 and G2) plays a dominant role in predicting final grades. While behavioral factors such as absences and failures influence performance, study time alone does not significantly differentiate student outcomes.
+This analysis demonstrates how financial visualization and clustering techniques can uncover customer segments, identify risk patterns, and support data-driven business decisions.
+
+K-means clustering effectively segments customers based on credit and spending behavior, while correlation analysis highlights relationships between credit utilization and transaction trends.
